@@ -358,6 +358,23 @@
 <span class="whatsapp-texto" data-i18n="whatsapp.text">Agende seu passeio!</span>
 <i class="fab fa-whatsapp whatsapp-icon"></i>
 </a>
+<div id="tide-day-modal" class="tide-day-modal" hidden>
+<div class="tide-day-modal__backdrop" data-tide-modal-close></div>
+<section class="tide-day-modal__panel" role="dialog" aria-modal="true" aria-labelledby="tide-day-modal-title">
+<header class="tide-day-modal__header">
+<div>
+<p class="tide-day-modal__eyebrow" data-i18n="tide.modal.title">Tabela da maré</p>
+<h2 id="tide-day-modal-title" class="tide-day-modal__title"></h2>
+</div>
+<button type="button" class="tide-day-modal__close" data-tide-modal-close data-i18n-aria-label="tide.modal.close" aria-label="Fechar tabela da maré"><span aria-hidden="true">×</span></button>
+</header>
+<div id="tide-day-modal-events" class="tide-day-modal__events"></div>
+<a id="tide-day-modal-whatsapp" class="tide-day-modal__whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+<i class="fab fa-whatsapp" aria-hidden="true"></i>
+<span data-i18n="tide.modal.book">Agendar para este dia</span>
+</a>
+</section>
+</div>
 <script>
         // === TÁBUA DE MARÉS (OFFLINE) ===
         // Sem imagens no site: carrega as tabelas prontas em /tabelas/<mes>.html
@@ -462,6 +479,150 @@
             return fallback || '';
         }
 
+        let previousBodyOverflow = '';
+        let tideDayToRestore = null;
+
+        function validateTideDayMessage(data) {
+            if (!data || data.type !== 'tabela-mares:select-day') return false;
+            if (!ANOS_DISPONIVEIS.includes(Number(data.year))) return false;
+            if (!Number.isInteger(data.monthIndex) || data.monthIndex < 0 || data.monthIndex > 11) return false;
+            const daysInMonth = new Date(Number(data.year), data.monthIndex + 1, 0).getDate();
+            if (!Number.isInteger(data.day) || data.day < 1 || data.day > daysInMonth) return false;
+            if (typeof data.dateLabel !== 'string' || data.dateLabel.length > 80) return false;
+            if (!Array.isArray(data.events) || data.events.length > 6) return false;
+
+            return data.events.every((event) =>
+                event &&
+                typeof event.time === 'string' &&
+                /^([01]?\d|2[0-3]):[0-5]\d$/.test(event.time) &&
+                Number.isFinite(event.height) &&
+                event.height >= -1 &&
+                event.height <= 10 &&
+                ['alta', 'baixa'].includes(event.type) &&
+                ['alta', 'baixa_boa', 'baixa_ruim'].includes(event.flag)
+            );
+        }
+
+        function openTideDayModal(data) {
+            const modal = document.getElementById('tide-day-modal');
+            const iframe = document.getElementById('tabela-iframe');
+            if (!modal) return;
+
+            if (modal.hidden) previousBodyOverflow = document.body.style.overflow;
+            tideDayToRestore = data.day;
+            document.body.style.overflow = 'hidden';
+
+            const title = document.getElementById('tide-day-modal-title');
+            const eventsContainer = document.getElementById('tide-day-modal-events');
+            const whatsappLink = document.getElementById('tide-day-modal-whatsapp');
+            title.textContent = data.dateLabel;
+            eventsContainer.replaceChildren();
+
+            if (data.events.length) {
+                data.events.forEach((event) => {
+                    const eventClass = event.flag === 'baixa_boa'
+                        ? 'good'
+                        : event.type === 'alta'
+                            ? 'high'
+                            : 'low';
+                    const label = event.type === 'alta'
+                        ? tI18n('tide.modal.high', 'Maré alta')
+                        : event.flag === 'baixa_boa'
+                            ? tI18n('tide.modal.low_good', 'Maré baixa · piscinas naturais')
+                            : tI18n('tide.modal.low_other', 'Maré baixa');
+
+                    const row = document.createElement('div');
+                    row.className = 'tide-day-modal__event tide-day-modal__event--' + eventClass;
+
+                    const type = document.createElement('span');
+                    type.className = 'tide-day-modal__event-type';
+                    const mark = document.createElement('span');
+                    mark.className = 'tide-day-modal__event-mark';
+                    mark.setAttribute('aria-hidden', 'true');
+                    mark.textContent = event.type === 'alta' ? '↑' : '↓';
+                    const labelText = document.createElement('span');
+                    labelText.textContent = label;
+                    type.append(mark, labelText);
+
+                    const value = document.createElement('span');
+                    value.className = 'tide-day-modal__event-value';
+                    value.textContent = event.time + ' · ' + Number(event.height).toFixed(2).replace('.', ',') + 'm';
+                    row.append(type, value);
+                    eventsContainer.appendChild(row);
+                });
+                whatsappLink.hidden = false;
+                const message = tI18n(
+                    'tide.modal.whatsapp_message',
+                    'Olá! Consultei a tábua de marés para {date} e gostaria de agendar um passeio em Maragogi.'
+                ).replace('{date}', data.dateLabel);
+                whatsappLink.href = 'https://wa.me/558181211006?text=' + encodeURIComponent(message);
+            } else {
+                const emptyMessage = document.createElement('p');
+                emptyMessage.className = 'tide-day-modal__empty';
+                emptyMessage.textContent = tI18n(
+                    'tide.modal.no_data',
+                    'Não há horários de maré disponíveis para este dia.'
+                );
+                eventsContainer.appendChild(emptyMessage);
+                whatsappLink.hidden = true;
+                whatsappLink.removeAttribute('href');
+            }
+
+            modal.hidden = false;
+            const closeButton = modal.querySelector('.tide-day-modal__close');
+            if (closeButton) closeButton.focus();
+        }
+
+        function closeTideDayModal(restoreFocus = true) {
+            const modal = document.getElementById('tide-day-modal');
+            if (!modal || modal.hidden) return;
+            modal.hidden = true;
+            document.body.style.overflow = previousBodyOverflow;
+
+            const iframe = document.getElementById('tabela-iframe');
+            if (restoreFocus && iframe && iframe.contentWindow && tideDayToRestore !== null) {
+                iframe.contentWindow.postMessage({
+                    type: 'tabela-mares:restore-focus',
+                    day: tideDayToRestore
+                }, window.location.origin);
+            }
+            tideDayToRestore = null;
+        }
+
+        document.querySelectorAll('[data-tide-modal-close]').forEach((element) => {
+            element.addEventListener('click', () => closeTideDayModal());
+        });
+
+        window.matchMedia('(min-width: 721px)').addEventListener('change', (event) => {
+            if (event.matches) closeTideDayModal(false);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            const modal = document.getElementById('tide-day-modal');
+            if (!modal || modal.hidden) return;
+
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeTideDayModal();
+                return;
+            }
+
+            if (event.key === 'Tab') {
+                const focusable = Array.from(modal.querySelectorAll('button:not([disabled]), a[href]'))
+                    .filter((element) => element.offsetParent !== null);
+                if (!focusable.length) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+
         function renderizarMes(mesKey, focusTab = false, syncUrl = true) {
             const container = document.getElementById('tabelas-container');
             if (!container) return;
@@ -475,6 +636,7 @@
             const iframe = container.querySelector('#tabela-iframe');
             if (!iframe) return;
 
+            closeTideDayModal(false);
             const loadingPrefix = tI18n('tide.year.loading_prefix', 'Carregando tabela de');
             setStatus(container, `${loadingPrefix} ${anoAtivo}…`, false);
             iframe.src = buildIframeSrc(mesKey, anoAtivo);
@@ -485,17 +647,22 @@
         window.addEventListener('message', (event) => {
             const container = document.getElementById('tabelas-container');
             const iframe = container ? container.querySelector('#tabela-iframe') : null;
-            // valida origem e fonte (evita aceitar mensagens de outros frames)
-            if (!event || !iframe || event.source !== iframe.contentWindow) return;
+            if (!event || !iframe || event.origin !== window.location.origin || event.source !== iframe.contentWindow) return;
             const data = event.data;
-            if (!data || data.type !== 'tabela-mares:height') return;
-            const h = Number(data.height);
-            if (!Number.isFinite(h) || h < 200) return;
-            if (iframe) {
+            if (!data || typeof data !== 'object') return;
+
+            if (data.type === 'tabela-mares:select-day') {
+                if (validateTideDayMessage(data)) openTideDayModal(data);
+                return;
+            }
+
+            if (data.type === 'tabela-mares:height') {
+                const h = Number(data.height);
+                if (!Number.isFinite(h) || h < 200) return;
                 const padded = Math.min(h + 24, 2600);
                 iframe.style.height = `${Math.max(padded, 320)}px`;
+                setStatus(container, '', false);
             }
-            if (container) setStatus(container, '', false);
         });
 
         // Navegação por ano
