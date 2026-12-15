@@ -277,10 +277,10 @@
       html += '</tr>';
     }
     tbody.innerHTML = html;
-    buildCards(config, dias, dom);
+    buildCards(config, dias);
   }
 
-  function buildCards(config, dias, dom) {
+  function buildCards(config, dias) {
     var wrap = document.querySelector('.mare-cal-cards');
     if (!wrap) {
       var tableWrap = document.querySelector('.mare-cal-tableWrap');
@@ -292,26 +292,82 @@
     var year = config.year, monthIndex = config.monthIndex;
     var daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
     var mesLabel = getMonthLabel(config);
-    var out = '';
+    var offset = (new Date(year, monthIndex, 1).getDay() + 6) % 7;
+    var trailing = (7 - ((offset + daysInMonth) % 7)) % 7;
+    var out = '<div class="mare-cal-weekdays" aria-hidden="true">';
+
+    for (var wd = 0; wd < 7; wd++) {
+      out += '<span>' + getWeekdayAbbrev(wd) + '</span>';
+    }
+    out += '</div><div class="mare-cal-grid">';
+
+    for (var blank = 0; blank < offset; blank++) {
+      out += '<span class="mare-cal-day mare-cal-day--empty" aria-hidden="true"></span>';
+    }
+
     for (var d = 1; d <= daysInMonth; d++) {
       var evs = eventosDoDia(dias, d);
-      if (!evs.length) continue;
-      var wd = new Date(year, monthIndex, d).getDay();
-      var wdIdx = (wd + 6) % 7;
       var hoje = ehHoje(year, monthIndex, d);
-      out += '<article class="mare-card' + (hoje ? ' mare-card--hoje' : '') + '"' + (hoje ? ' aria-current="date"' : '') + '>' +
-        '<header class="mare-card__cab">' +
-          '<span class="mare-card__dia">' + pad2(d) + '</span>' +
-          '<span class="mare-card__sem">' + getWeekdayAbbrev(wdIdx) + '</span>' +
-          (hoje ? '<span class="mare-dia__hojeTag">' + t('tide.calendar.today', 'hoje') + '</span>' : '') +
-          '<span class="mare-card__mes">' + mesLabel + '</span>' +
-        '</header>' +
-        '<div class="mare-dia__grafico">' + svgDoDia(evs, dom) + '</div>' +
-        listaDoDia(evs) +
-        '</article>';
+      var melhor = evs.filter(function (e) { return e.cor === 'baixa_boa'; })[0];
+      var temBaixa = evs.some(function (e) { return e.tipo === 'baixa'; });
+      var classes = 'mare-cal-day' +
+        (melhor ? ' mare-cal-day--boa' : '') +
+        (hoje ? ' mare-cal-day--hoje' : '') +
+        (!evs.length ? ' mare-cal-day--sem-dados' : '');
+      var ariaLabel = pad2(d) + ' ' + mesLabel + ' ' + year +
+        (melhor ? ', ' + t('tide.calendar.pill.very_low', 'piscinas naturais') : '');
+
+      out += '<button type="button" class="' + classes + '" data-dia="' + d + '"' +
+        (hoje ? ' aria-current="date"' : '') +
+        ' aria-label="' + ariaLabel.replace(/"/g, '&quot;') + '">' +
+        '<span class="mare-cal-day__num">' + pad2(d) + '</span>' +
+        '<span class="mare-cal-day__marks" aria-hidden="true">' +
+          (hoje ? '<span class="mare-cal-day__mark mare-cal-day__mark--hoje"></span>' : '') +
+          (temBaixa ? '<span class="mare-cal-day__mark mare-cal-day__mark--mare"></span>' : '') +
+        '</span>' +
+      '</button>';
     }
+
+    for (var next = 0; next < trailing; next++) {
+      out += '<span class="mare-cal-day mare-cal-day--empty" aria-hidden="true"></span>';
+    }
+
+    out += '</div>';
     wrap.innerHTML = out;
+
+    wrap.querySelectorAll('button[data-dia]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var day = Number(button.getAttribute('data-dia'));
+        var dayEvents = eventosDoDia(dias, day);
+        var label = pad2(day) + ' ' + mesLabel + ' ' + year;
+
+        if (window.parent === window) return;
+        window.parent.postMessage({
+          type: 'tabela-mares:select-day',
+          year: year,
+          monthIndex: monthIndex,
+          day: day,
+          dateLabel: label,
+          events: dayEvents.map(function (event) {
+            return {
+              time: event.hora,
+              height: event.altura,
+              type: event.tipo,
+              flag: event.cor
+            };
+          })
+        }, window.location.origin);
+      });
+    });
   }
+
+  window.addEventListener('message', function (event) {
+    if (window.parent === window || event.source !== window.parent || event.origin !== window.location.origin) return;
+    var data = event.data;
+    if (!data || data.type !== 'tabela-mares:restore-focus' || !Number.isInteger(Number(data.day))) return;
+    var button = document.querySelector('.mare-cal-cards button[data-dia="' + Number(data.day) + '"]');
+    if (button) button.focus();
+  });
 
   function renderResumo(dias) {
     var todos = [];

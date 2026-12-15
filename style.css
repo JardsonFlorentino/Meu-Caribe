@@ -4832,6 +4832,193 @@ body.pagina-mareas .tabela-iframe {
     min-height: 320px;
 }
 
+body.pagina-mareas .tide-day-modal[hidden] {
+    display: none !important;
+}
+
+body.pagina-mareas .tide-day-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+}
+
+body.pagina-mareas .tide-day-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+}
+
+body.pagina-mareas .tide-day-modal__panel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 480px);
+    max-height: 82vh;
+    max-height: min(82dvh, 680px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px;
+    border: 1px solid rgba(14, 165, 233, 0.18);
+    border-radius: 24px;
+    background: var(--branco);
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.3);
+    animation: tide-modal-enter 180ms ease-out;
+}
+
+body.pagina-mareas .tide-day-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+body.pagina-mareas .tide-day-modal__eyebrow {
+    margin: 0 0 4px;
+    color: var(--cinza-medio);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+body.pagina-mareas .tide-day-modal__title {
+    margin: 0;
+    color: var(--azul-profundo);
+    font-family: var(--font-subtitulo);
+    font-size: 1.25rem;
+    font-weight: 900;
+}
+
+body.pagina-mareas .tide-day-modal__close {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--cinza-claro);
+    color: var(--azul-profundo);
+    cursor: pointer;
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+body.pagina-mareas .tide-day-modal__close:focus-visible,
+body.pagina-mareas .tide-day-modal__whatsapp:focus-visible {
+    outline: 3px solid var(--turquesa);
+    outline-offset: 3px;
+}
+
+body.pagina-mareas .tide-day-modal__events {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+body.pagina-mareas .tide-day-modal__event {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(100, 116, 139, 0.18);
+    border-radius: 14px;
+    background: #f8fafc;
+    color: var(--texto-escuro);
+    font-variant-numeric: tabular-nums;
+}
+
+body.pagina-mareas .tide-day-modal__event-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+}
+
+body.pagina-mareas .tide-day-modal__event-mark {
+    display: inline-grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 1rem;
+}
+
+body.pagina-mareas .tide-day-modal__event--high .tide-day-modal__event-mark {
+    background: rgba(185, 28, 28, 0.12);
+    color: #b91c1c;
+}
+
+body.pagina-mareas .tide-day-modal__event--low .tide-day-modal__event-mark {
+    background: rgba(245, 158, 11, 0.18);
+    color: #92400e;
+}
+
+body.pagina-mareas .tide-day-modal__event--good .tide-day-modal__event-mark {
+    background: #dcfce7;
+    color: #166534;
+}
+
+body.pagina-mareas .tide-day-modal__event-value {
+    text-align: right;
+    font-weight: 800;
+}
+
+body.pagina-mareas .tide-day-modal__empty {
+    margin: 18px 0 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--cinza-claro);
+    color: var(--texto-corpo);
+}
+
+body.pagina-mareas .tide-day-modal__whatsapp {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 18px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--grad-cta);
+    color: #fff;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+}
+
+body.pagina-mareas .tide-day-modal__whatsapp[hidden] {
+    display: none !important;
+}
+
+@keyframes tide-modal-enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 600px) {
+    body.pagina-mareas .tide-day-modal {
+        align-items: center;
+        padding: 20px;
+    }
+}
+
+@media (min-width: 721px) {
+    body.pagina-mareas .tide-day-modal {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.pagina-mareas .tide-day-modal__panel {
+        animation: none;
+    }
+}
+
 body.pagina-mareas .tabela-link {
     color: var(--azul-profundo, #1e3a8a);
     font-weight: 800;
