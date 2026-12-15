@@ -230,6 +230,7 @@
 <p class="secao-subtitulo fonte-oficial" data-i18n-html="tide.table.source">Fonte oficial: <a href="https://www.marinha.mil.br/chm/dados-do-segnav/tabelas-de-mares" rel="noopener noreferrer" target="_blank">Marinha do Brasil / CHM</a></p>
 </div>
 <!-- YEAR SELECTOR -->
+<div class="tide-calendar-controls">
 <div aria-label="Ano da tábua" class="ano-filter" role="group">
 <button aria-pressed="true" class="ano-btn" data-ano="2026" type="button">2026</button>
 <button aria-pressed="false" class="ano-btn" data-ano="2027" type="button">2027</button>
@@ -248,6 +249,7 @@
 <button aria-selected="false" class="mes-btn" data-mes="outubro" role="tab" tabindex="-1"><span data-i18n="months.october">Outubro</span></button>
 <button aria-selected="false" class="mes-btn" data-mes="novembro" role="tab" tabindex="-1"><span data-i18n="months.november">Novembro</span></button>
 <button aria-selected="false" class="mes-btn" data-mes="dezembro" role="tab" tabindex="-1"><span data-i18n="months.december">Dezembro</span></button>
+</div>
 </div>
 <!-- TABLES CONTAINER -->
 <div class="tabelas-wrapper" id="tabelas-container">
@@ -593,7 +595,7 @@
             element.addEventListener('click', () => closeTideDayModal());
         });
 
-        window.matchMedia('(min-width: 721px)').addEventListener('change', (event) => {
+        window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
             if (event.matches) closeTideDayModal(false);
         });
 

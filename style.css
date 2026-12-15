@@ -4399,7 +4399,7 @@ body.pagina-mareas .ano-filter {
     gap: 0.5rem;
     width: fit-content;
     padding: 0.35rem;
-    margin: 1.4rem auto 0.2rem;
+    margin: 0;
     border-radius: 999px;
     background: rgba(2, 132, 199, 0.08);
     border: 1px solid rgba(14, 165, 233, 0.2);
@@ -4435,20 +4435,23 @@ body.pagina-mareas .ano-btn:focus-visible {
 }
 
 body.pagina-mareas .meses-botoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: center;
-    margin: 2.2rem 0;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(14, 165, 233, 0.16);
 }
 
 body.pagina-mareas .mes-btn {
-    padding: 0.7rem 1.25rem;
+    min-height: 44px;
+    padding: 0.5rem 0.3rem;
     border: 1px solid #cbd5e1;
     background: #ffffff;
     color: #334155;
-    border-radius: 999px;
+    border-radius: 12px;
     cursor: pointer;
+    font-size: 0.78rem;
     font-weight: 700;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
@@ -4474,12 +4477,19 @@ body.pagina-mareas .mes-btn:disabled {
 }
 
 body.pagina-mareas .tabelas-wrapper {
-    margin-top: 1.2rem;
-    border-radius: calc(var(--border-radius) + 6px);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(240, 249, 255, 0.92));
-    border: 1px solid rgba(14, 165, 233, 0.12);
-    box-shadow: 0 24px 65px rgba(30, 58, 138, 0.08), 0 6px 18px rgba(14, 165, 233, 0.08);
+    margin-top: 0.9rem;
+    padding: 0;
+}
+
+body.pagina-mareas .tide-calendar-controls {
+    display: grid;
+    gap: 0.9rem;
+    margin: 1.25rem auto 0;
     padding: 1rem;
+    border: 1px solid rgba(14, 165, 233, 0.16);
+    border-radius: calc(var(--border-radius) + 6px);
+    background: #ffffff;
+    box-shadow: var(--sombra-card);
 }
 
 body.pagina-mareas .tabelas-mes {
@@ -4826,7 +4836,7 @@ body.pagina-mareas .tabela-iframe {
     width: 100%;
     border: 0;
     display: block;
-    border-radius: 16px;
+    border-radius: 20px;
     background: var(--branco);
     box-shadow: var(--sombra-card);
     min-height: 320px;
@@ -4841,9 +4851,9 @@ body.pagina-mareas .tide-day-modal {
     inset: 0;
     z-index: 10000;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+    padding: 16px;
 }
 
 body.pagina-mareas .tide-day-modal__backdrop {
@@ -5002,14 +5012,31 @@ body.pagina-mareas .tide-day-modal__whatsapp[hidden] {
 
 @media (min-width: 600px) {
     body.pagina-mareas .tide-day-modal {
-        align-items: center;
         padding: 20px;
     }
 }
 
-@media (min-width: 721px) {
+@media (min-width: 901px) {
     body.pagina-mareas .tide-day-modal {
         display: none !important;
+    }
+}
+
+@media (max-width: 900px) {
+    body.pagina-mareas .meses-botoes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    body.pagina-mareas .mes-btn {
+        padding-right: 0.5rem;
+        padding-left: 0.5rem;
+        font-size: 0.84rem;
+    }
+}
+
+@media (max-width: 600px) {
+    body.pagina-mareas .meses-botoes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -5233,7 +5260,7 @@ body.pagina-mareas .tide-copyright {
 @media (max-width: 600px) {
     body.pagina-mareas .mes-btn {
         font-size: 0.84rem;
-        padding: 0.56rem 0.95rem;
+        padding: 0.56rem 0.5rem;
     }
 
     body.pagina-mareas .legenda-card {
