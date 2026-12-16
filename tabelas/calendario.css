@@ -144,7 +144,6 @@ body {
 .mare-cal-tableWrap {
   overflow: auto;
   border-radius: var(--border-radius);
-  box-shadow: var(--sombra-card);
   background: var(--branco);
 }
 
@@ -320,7 +319,7 @@ body {
 }
 
 /* Stacked layout for very small screens: transforma tabela em cartões por dia */
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   /* Esconde a tabela tradicional em telas pequenas e mostra os cartões */
   .mare-cal-table { display: none !important; }
   .mare-cal-cards { display: block; margin-top: 10px; }
@@ -375,7 +374,7 @@ body {
 /* Empty day */
 .mare-cal-empty-day { color: var(--cinza-medio); padding: 8px 0; text-align: center; }
 
-@media (min-width: 721px) {
+@media (min-width: 901px) {
   .mare-cal-cards { display: none !important; }
 }
 
@@ -580,7 +579,7 @@ body {
   color: var(--cinza-medio);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .mare-cal-tableWrap { display: none; }
   .mare-cal-cards { display: block; }
 }

@@ -4399,7 +4399,7 @@ body.pagina-mareas .ano-filter {
     gap: 0.5rem;
     width: fit-content;
     padding: 0.35rem;
-    margin: 1.4rem auto 0.2rem;
+    margin: 0;
     border-radius: 999px;
     background: rgba(2, 132, 199, 0.08);
     border: 1px solid rgba(14, 165, 233, 0.2);
@@ -4435,20 +4435,23 @@ body.pagina-mareas .ano-btn:focus-visible {
 }
 
 body.pagina-mareas .meses-botoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: center;
-    margin: 2.2rem 0;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(14, 165, 233, 0.16);
 }
 
 body.pagina-mareas .mes-btn {
-    padding: 0.7rem 1.25rem;
+    min-height: 44px;
+    padding: 0.5rem 0.3rem;
     border: 1px solid #cbd5e1;
     background: #ffffff;
     color: #334155;
-    border-radius: 999px;
+    border-radius: 12px;
     cursor: pointer;
+    font-size: 0.78rem;
     font-weight: 700;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
@@ -4474,12 +4477,19 @@ body.pagina-mareas .mes-btn:disabled {
 }
 
 body.pagina-mareas .tabelas-wrapper {
-    margin-top: 1.2rem;
-    border-radius: calc(var(--border-radius) + 6px);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(240, 249, 255, 0.92));
-    border: 1px solid rgba(14, 165, 233, 0.12);
-    box-shadow: 0 24px 65px rgba(30, 58, 138, 0.08), 0 6px 18px rgba(14, 165, 233, 0.08);
+    margin-top: 0.9rem;
+    padding: 0;
+}
+
+body.pagina-mareas .tide-calendar-controls {
+    display: grid;
+    gap: 0.9rem;
+    margin: 1.25rem auto 0;
     padding: 1rem;
+    border: 1px solid rgba(14, 165, 233, 0.16);
+    border-radius: calc(var(--border-radius) + 6px);
+    background: #ffffff;
+    box-shadow: var(--sombra-card);
 }
 
 body.pagina-mareas .tabelas-mes {
@@ -4826,7 +4836,7 @@ body.pagina-mareas .tabela-iframe {
     width: 100%;
     border: 0;
     display: block;
-    border-radius: 16px;
+    border-radius: 20px;
     background: var(--branco);
     box-shadow: var(--sombra-card);
     min-height: 320px;
@@ -4841,9 +4851,9 @@ body.pagina-mareas .tide-day-modal {
     inset: 0;
     z-index: 10000;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+    padding: 16px;
 }
 
 body.pagina-mareas .tide-day-modal__backdrop {
@@ -5002,14 +5012,31 @@ body.pagina-mareas .tide-day-modal__whatsapp[hidden] {
 
 @media (min-width: 600px) {
     body.pagina-mareas .tide-day-modal {
-        align-items: center;
         padding: 20px;
     }
 }
 
-@media (min-width: 721px) {
+@media (min-width: 901px) {
     body.pagina-mareas .tide-day-modal {
         display: none !important;
+    }
+}
+
+@media (max-width: 900px) {
+    body.pagina-mareas .meses-botoes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    body.pagina-mareas .mes-btn {
+        padding-right: 0.5rem;
+        padding-left: 0.5rem;
+        font-size: 0.84rem;
+    }
+}
+
+@media (max-width: 600px) {
+    body.pagina-mareas .meses-botoes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -5233,7 +5260,7 @@ body.pagina-mareas .tide-copyright {
 @media (max-width: 600px) {
     body.pagina-mareas .mes-btn {
         font-size: 0.84rem;
-        padding: 0.56rem 0.95rem;
+        padding: 0.56rem 0.5rem;
     }
 
     body.pagina-mareas .legenda-card {
@@ -5954,5 +5981,900 @@ body.pagina-mareas .tide-copyright {
         padding: 1.1rem 1.2rem;
     }
 }
+
+/* ===================================================
+   PÁGINA TÁBUA DE MARÉS — REDESIGN ESTILO TÔ DE FÉRIAS
+   (Mantendo paleta e tipografia do Meu Caribe)
+   =================================================== */
+body.pagina-mareas {
+    background-color: #f8fafc;
+}
+
+body.pagina-mareas main {
+    background-color: #f8fafc;
+}
+
+/* Barra Flutuante de Destaques logo abaixo do Hero */
+body.pagina-mareas .tide-highlights-section {
+    position: relative;
+    z-index: 20;
+    max-width: 1240px;
+    margin: -2.2rem auto 0;
+    padding: 0 1.5rem 1.5rem;
+}
+
+body.pagina-mareas .tide-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+body.pagina-mareas .tide-highlight-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 18px;
+    padding: 0.95rem 1.1rem;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.pagina-mareas .tide-highlight-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(14, 165, 233, 0.1);
+}
+
+body.pagina-mareas .tide-highlight-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+}
+
+body.pagina-mareas .tide-highlight-icon--green {
+    background: rgba(22, 163, 74, 0.12);
+    color: #15803d;
+}
+
+body.pagina-mareas .tide-highlight-icon--amber {
+    background: rgba(245, 158, 11, 0.14);
+    color: #d97706;
+}
+
+body.pagina-mareas .tide-highlight-icon--teal {
+    background: rgba(6, 182, 212, 0.14);
+    color: #0891b2;
+}
+
+body.pagina-mareas .tide-highlight-icon--blue {
+    background: rgba(30, 58, 138, 0.1);
+    color: #1e3a8a;
+}
+
+body.pagina-mareas .tide-highlight-card h3 {
+    font-family: var(--font-subtitulo);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--texto-escuro);
+    margin: 0 0 0.15rem;
+}
+
+body.pagina-mareas .tide-highlight-card p {
+    font-size: 0.78rem;
+    color: var(--cinza-medio);
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* Guia Didático Visual */
+body.pagina-mareas #guia-mares {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 2.5rem;
+}
+
+body.pagina-mareas .tide-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+body.pagina-mareas .tide-guide-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 24px;
+    padding: 1.65rem;
+    border: 2px solid transparent;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+body.pagina-mareas .tide-guide-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+}
+
+body.pagina-mareas .tide-guide-card--green {
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+    border-color: rgba(22, 163, 74, 0.35);
+}
+
+body.pagina-mareas .tide-guide-card--amber {
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    border-color: rgba(245, 158, 11, 0.38);
+}
+
+body.pagina-mareas .tide-guide-card--red {
+    background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);
+    border-color: rgba(220, 38, 38, 0.32);
+}
+
+body.pagina-mareas .tide-guide-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+body.pagina-mareas .tide-guide-card__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.pagina-mareas .tide-guide-card--green .tide-guide-card__icon { background: #16a34a; }
+body.pagina-mareas .tide-guide-card--amber .tide-guide-card__icon { background: #d97706; }
+body.pagina-mareas .tide-guide-card--red .tide-guide-card__icon { background: #dc2626; }
+
+body.pagina-mareas .tide-guide-card__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    color: #ffffff;
+    font-family: var(--font-subtitulo);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+body.pagina-mareas .tide-guide-card--green .tide-guide-card__pill { background: #16a34a; }
+body.pagina-mareas .tide-guide-card--amber .tide-guide-card__pill { background: #d97706; }
+body.pagina-mareas .tide-guide-card--red .tide-guide-card__pill { background: #dc2626; }
+
+body.pagina-mareas .tide-guide-card h3 {
+    font-family: var(--font-subtitulo);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--texto-escuro);
+    margin: 1.15rem 0 0.5rem;
+}
+
+body.pagina-mareas .tide-guide-card > p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--texto-corpo);
+    margin: 0;
+}
+
+body.pagina-mareas .tide-guide-card__tour {
+    margin-top: 1.35rem;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+body.pagina-mareas .tide-guide-card--green .tide-guide-card__tour { border-color: rgba(22, 163, 74, 0.28); }
+body.pagina-mareas .tide-guide-card--amber .tide-guide-card__tour { border-color: rgba(245, 158, 11, 0.28); }
+body.pagina-mareas .tide-guide-card--red .tide-guide-card__tour { border-color: rgba(220, 38, 38, 0.24); }
+
+body.pagina-mareas .tide-guide-card__tour span {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+body.pagina-mareas .tide-guide-card--green .tide-guide-card__tour span { color: #15803d; }
+body.pagina-mareas .tide-guide-card--amber .tide-guide-card__tour span { color: #b45309; }
+body.pagina-mareas .tide-guide-card--red .tide-guide-card__tour span { color: #b91c1c; }
+
+body.pagina-mareas .tide-guide-card__tour strong {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--texto-escuro);
+}
+
+/* Seção do Calendário Completo */
+body.pagina-mareas #tabela-completa {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3.5rem;
+}
+
+body.pagina-mareas .tide-controls-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 24px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    margin-bottom: 1.25rem;
+}
+
+body.pagina-mareas .tide-controls-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+body.pagina-mareas .tide-controls-top .ano-filter {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    gap: 0.5rem;
+}
+
+body.pagina-mareas .tide-controls-top .ano-btn {
+    border-radius: 12px;
+    padding: 0.55rem 1.25rem;
+    font-size: 0.95rem;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    background: #f8fafc;
+    color: var(--cinza-medio);
+    box-shadow: none;
+}
+
+body.pagina-mareas .tide-controls-top .ano-btn.ativo {
+    background: linear-gradient(135deg, #1e3a8a, #0284c7);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+}
+
+body.pagina-mareas .tide-filter-good-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(22, 163, 74, 0.35);
+    background: rgba(22, 163, 74, 0.08);
+    color: #15803d;
+    padding: 0.55rem 1rem;
+    font-family: var(--font-subtitulo);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+body.pagina-mareas .tide-filter-good-btn:hover {
+    background: rgba(22, 163, 74, 0.16);
+}
+
+body.pagina-mareas .tide-filter-good-btn.ativo,
+body.pagina-mareas .tide-filter-good-btn[aria-pressed="true"] {
+    background: #16a34a;
+    color: #ffffff;
+    border-color: #16a34a;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
+}
+
+body.pagina-mareas .tide-controls-card .meses-botoes {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin: 1.15rem 0 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+body.pagina-mareas .tide-controls-card .mes-btn {
+    border-radius: 11px;
+    padding: 0.55rem 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: #f8fafc;
+    color: var(--cinza-medio);
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.pagina-mareas .tide-controls-card .mes-btn:hover {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+body.pagina-mareas .tide-controls-card .mes-btn.ativo {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+body.pagina-mareas .tide-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1.25rem;
+}
+
+body.pagina-mareas .tide-summary-card {
+    border-radius: 16px;
+    padding: 0.95rem 1.15rem;
+}
+
+body.pagina-mareas .tide-summary-card p {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+body.pagina-mareas .tide-summary-card strong {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: var(--font-subtitulo);
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+body.pagina-mareas .tide-summary-card--green {
+    background: rgba(22, 163, 74, 0.1);
+    color: #166534;
+}
+
+body.pagina-mareas .tide-summary-card--teal {
+    background: rgba(14, 165, 233, 0.1);
+    color: #0369a1;
+}
+
+body.pagina-mareas .tide-summary-card--neutral {
+    background: #f1f5f9;
+    color: var(--texto-escuro);
+}
+
+/* Barra Sticky do Dia Selecionado (Desktop) */
+body.pagina-mareas .tide-selected-bar {
+    position: sticky;
+    top: 74px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+    padding: 1.15rem 1.45rem;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%);
+    color: #ffffff;
+    box-shadow: 0 14px 32px rgba(12, 74, 110, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+body.pagina-mareas .tide-selected-bar[hidden] {
+    display: none;
+}
+
+body.pagina-mareas .tide-selected-bar__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+body.pagina-mareas .tide-selected-bar__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+body.pagina-mareas .tide-selected-bar__badge i {
+    color: #fcd34d;
+}
+
+body.pagina-mareas .tide-selected-bar__events {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+body.pagina-mareas .tide-selected-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+body.pagina-mareas .tide-selected-chip--high i { color: #fca5a5; }
+body.pagina-mareas .tide-selected-chip--low i { color: #86efac; }
+
+body.pagina-mareas .tide-selected-bar__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    padding: 0.8rem 1.35rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    font-family: var(--font-subtitulo);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+body.pagina-mareas .tide-selected-bar__cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+/* Container do Calendário Nativo */
+body.pagina-mareas .tabelas-wrapper {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 24px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 26px rgba(15, 23, 42, 0.04);
+}
+
+body.pagina-mareas .tide-cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+}
+
+body.pagina-mareas .tide-cal-weekday {
+    text-align: center;
+    font-family: var(--font-subtitulo);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cinza-medio);
+}
+
+body.pagina-mareas .tide-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+body.pagina-mareas .tide-cal-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.45rem;
+    border-radius: 16px;
+    border: 1.5px solid rgba(15, 23, 42, 0.09);
+    background: #ffffff;
+    padding: 0.75rem;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+    font-family: inherit;
+    color: inherit;
+    min-width: 0;
+}
+
+body.pagina-mareas .tide-cal-cell:hover {
+    border-color: rgba(2, 132, 199, 0.45);
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.08);
+}
+
+body.pagina-mareas .tide-cal-cell--good {
+    background: #f8fafc;
+    border-color: rgba(22, 163, 74, 0.35);
+}
+
+body.pagina-mareas .tide-cal-cell--good:hover {
+    border-color: #16a34a;
+}
+
+body.pagina-mareas .tide-cal-cell--selected {
+    background: #f0f9ff;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+}
+
+body.pagina-mareas .tide-cal-cell--dimmed {
+    opacity: 0.32;
+}
+
+body.pagina-mareas .tide-cal-cell--prev {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.05);
+    opacity: 0.38;
+    cursor: default;
+}
+
+body.pagina-mareas .tide-cal-cell--prev:hover {
+    border-color: rgba(15, 23, 42, 0.05);
+    box-shadow: none;
+}
+
+body.pagina-mareas .tide-cal-cell--spacer {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+body.pagina-mareas .tide-cal-cell__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+}
+
+body.pagina-mareas .tide-cal-cell__num {
+    font-family: var(--font-subtitulo);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--texto-escuro);
+    font-variant-numeric: tabular-nums;
+}
+
+body.pagina-mareas .tide-cal-cell__badges {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+body.pagina-mareas .tide-cal-badge-today {
+    background: #f59e0b;
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+}
+
+body.pagina-mareas .tide-cal-badge-good {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
+
+body.pagina-mareas .tide-cal-dot {
+    display: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+}
+
+body.pagina-mareas .tide-cal-dot--good { background: #16a34a; }
+body.pagina-mareas .tide-cal-dot--today { background: #f59e0b; }
+
+body.pagina-mareas .tide-cal-svg-wrap {
+    width: 100%;
+    height: 46px;
+    margin-top: 0.15rem;
+}
+
+body.pagina-mareas .tide-cal-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+body.pagina-mareas .tide-cal-axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-top: 0.1rem;
+}
+
+body.pagina-mareas .tide-cal-events {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+body.pagina-mareas .tide-cal-ev {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.2rem 0.45rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+body.pagina-mareas .tide-cal-ev--baixa_boa {
+    background: rgba(22, 163, 74, 0.12);
+    color: #166534;
+    border-color: rgba(22, 163, 74, 0.28);
+}
+
+body.pagina-mareas .tide-cal-ev--baixa_ruim {
+    background: rgba(245, 158, 11, 0.12);
+    color: #92400e;
+    border-color: rgba(245, 158, 11, 0.28);
+}
+
+body.pagina-mareas .tide-cal-ev--alta {
+    background: rgba(220, 38, 38, 0.09);
+    color: #991b1b;
+    border-color: rgba(220, 38, 38, 0.22);
+}
+
+body.pagina-mareas .tide-cal-ev__time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+body.pagina-mareas .tide-cal-ev__height {
+    font-weight: 800;
+}
+
+body.pagina-mareas .tide-cal-prev-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--cinza-medio);
+}
+
+/* Seção Passo a Passo */
+body.pagina-mareas .tide-steps-section {
+    background: #ffffff;
+    border-top: 1px solid rgba(15, 23, 42, 0.07);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    padding: 4rem 1.5rem;
+}
+
+body.pagina-mareas .tide-steps-grid {
+    max-width: 1240px;
+    margin: 2.5rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+body.pagina-mareas .tide-step-card {
+    background: #f8fafc;
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    border-radius: 24px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+body.pagina-mareas .tide-step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto;
+    border-radius: 16px;
+    color: #ffffff;
+    font-family: var(--font-subtitulo);
+    font-size: 1.2rem;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+}
+
+body.pagina-mareas .tide-step-num--blue { background: linear-gradient(135deg, #1e3a8a, #0284c7); }
+body.pagina-mareas .tide-step-num--amber { background: linear-gradient(135deg, #f59e0b, #d97706); }
+body.pagina-mareas .tide-step-num--green { background: linear-gradient(135deg, #16a34a, #15803d); }
+
+body.pagina-mareas .tide-step-card h3 {
+    font-family: var(--font-subtitulo);
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--texto-escuro);
+    margin: 1.1rem 0 0.5rem;
+}
+
+body.pagina-mareas .tide-step-card p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--texto-corpo);
+    margin: 0;
+}
+
+/* Responsividade do Redesign de Marés */
+@media (max-width: 1024px) {
+    body.pagina-mareas .tide-highlights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.pagina-mareas .tide-controls-card .meses-botoes {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    body.pagina-mareas .tide-guide-grid,
+    body.pagina-mareas .tide-steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    body.pagina-mareas .tide-selected-bar {
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+        padding: 0.85rem 1.05rem;
+        border-radius: 16px;
+        margin-bottom: 1rem;
+    }
+
+    body.pagina-mareas .tide-selected-bar__info {
+        gap: 0.45rem;
+        min-width: 0;
+    }
+
+    body.pagina-mareas .tide-selected-bar__badge {
+        font-size: 0.74rem;
+        padding: 0.24rem 0.65rem;
+    }
+
+    body.pagina-mareas .tide-selected-bar__events {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    body.pagina-mareas .tide-selected-chip {
+        font-size: 0.74rem;
+        padding: 0.28rem 0.55rem;
+        border-radius: 8px;
+    }
+
+    body.pagina-mareas .tide-selected-bar__cta {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+        border-radius: 11px;
+    }
+
+    body.pagina-mareas .tabelas-wrapper {
+        padding: 1rem;
+    }
+
+    body.pagina-mareas .tide-cal-weekdays,
+    body.pagina-mareas .tide-cal-grid {
+        gap: 0.35rem;
+    }
+
+    body.pagina-mareas .tide-cal-cell {
+        aspect-ratio: 1 / 1;
+        align-items: center;
+        justify-content: center;
+        padding: 0.25rem;
+        border-radius: 12px;
+        gap: 0.2rem;
+    }
+
+    body.pagina-mareas .tide-cal-cell__head {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    body.pagina-mareas .tide-cal-cell__num {
+        font-size: 0.9rem;
+    }
+
+    body.pagina-mareas .tide-cal-cell__badges,
+    body.pagina-mareas .tide-cal-svg-wrap,
+    body.pagina-mareas .tide-cal-axis,
+    body.pagina-mareas .tide-cal-events,
+    body.pagina-mareas .tide-cal-prev-label {
+        display: none !important;
+    }
+
+    body.pagina-mareas .tide-cal-dot {
+        display: block;
+    }
+}
+
+@media (max-width: 640px) {
+    body.pagina-mareas .tide-selected-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.65rem;
+        padding: 0.85rem 0.95rem;
+        border-radius: 16px;
+    }
+
+    body.pagina-mareas .tide-selected-bar__events {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.3rem;
+    }
+
+    body.pagina-mareas .tide-selected-chip {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 0.1rem;
+        font-size: 0.7rem;
+        line-height: 1.2;
+        padding: 0.35rem 0.25rem;
+        white-space: nowrap;
+    }
+
+    body.pagina-mareas .tide-selected-bar__cta {
+        width: 100%;
+        padding: 0.6rem 0.9rem;
+        font-size: 0.82rem;
+    }
+
+    body.pagina-mareas .tide-highlights-section {
+        margin-top: -1.4rem;
+        padding: 0 1rem 1rem;
+    }
+
+    body.pagina-mareas .tide-highlights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.pagina-mareas .tide-controls-card .meses-botoes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    body.pagina-mareas .tide-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 
