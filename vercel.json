@@ -105,6 +105,11 @@
             "source": "/politica-de-privacidade.html",
             "destination": "/politica-de-privacidade",
             "permanent": true
+        },
+        {
+            "source": "/tabelas/:path*",
+            "destination": "/tabua-mares-maragogi",
+            "permanent": true
         }
     ],
     "headers": [
@@ -180,15 +185,6 @@
         },
         {
             "source": "/(style.css|script.js|i18n.js)",
-            "headers": [
-                {
-                    "key": "Cache-Control",
-                    "value": "public, max-age=600, stale-while-revalidate=86400"
-                }
-            ]
-        },
-        {
-            "source": "/tabelas/(.*).(css|js)",
             "headers": [
                 {
                     "key": "Cache-Control",
