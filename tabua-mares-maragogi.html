@@ -103,7 +103,7 @@
 </div>
 <header>
 <div class="header-left">
-<a href="index.html">
+<a href="/">
 <img alt="Logo Meu Caribe" src="./assets/img/logo.webp"/>
 </a>
 </div>
@@ -404,7 +404,7 @@
 <footer class="footer">
 <div class="footer-box">
 <div class="footer-col-1">
-<a aria-label="Voltar à página inicial" href="index.html">
+<a aria-label="Voltar à página inicial" href="/">
 <img alt="Logo Meu Caribe" class="footer-logo" src="./assets/img/logo2.webp"/>
 </a>
 <p class="footer-descricao" data-i18n="footer.description">Seu paraíso particular nas águas cristalinas
@@ -1134,9 +1134,11 @@
             document.querySelectorAll('.ano-btn').forEach((btn) => {
                 btn.addEventListener('click', function () {
                     const ano = Number(this.getAttribute('data-ano'));
-                    if (!ANOS_DISPONIVEIS.includes(ano)) return;
+                    if (!ANOS_DISPONIVEIS.includes(ano) || ano === anoAtivo) return;
                     anoAtivo = ano;
                     selectedDayNum = null;
+                    const today = getMaragogiTodayParts();
+                    mesAtivo = ano === today.year ? MESES_KEYS[today.month - 1] : MESES_KEYS[0];
                     setAnoAtivo(anoAtivo, true);
                     renderizarMes(mesAtivo, false, true);
                 });
